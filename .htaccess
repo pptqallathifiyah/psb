@@ -1,0 +1,22 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /psb/
+
+    # Hide framework, dependency, and private project files from direct access.
+    RewriteRule ^(application|system|vendor|database|node_modules)(/|$) - [F,L,NC]
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule \.(sql|md|lock)$ - [F,L,NC]
+    RewriteRule ^(composer\.json|package(-lock)?\.json|readme\.rst|license\.txt)$ - [F,L,NC]
+
+    # Redirect explicit index.php URLs while keeping the /psb base path.
+    RewriteCond %{THE_REQUEST} \s/psb/index\.php(?:[/?\s]) [NC]
+    RewriteRule ^index\.php(?:/(.*))?$ /psb/$1 [R=302,L,NE]
+
+    # Let Apache serve existing files and directories; send other routes to CI3.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)$ index.php/$1 [L,QSA]
+</IfModule>
+
+# Disable directory listings. XAMPP's default Apache configuration allows this.
+Options -Indexes

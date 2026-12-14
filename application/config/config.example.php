@@ -1,0 +1,41 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+// Salin menjadi config.php lalu atur URL resmi dan encryption key acak.
+$config['base_url'] = 'https://psb.example.invalid/';
+$config['index_page'] = '';
+$config['uri_protocol'] = 'REQUEST_URI';
+$config['language'] = 'english';
+$config['charset'] = 'UTF-8';
+$config['enable_hooks'] = TRUE;
+$config['subclass_prefix'] = 'MY_';
+$config['composer_autoload'] = FCPATH . 'vendor/autoload.php';
+$config['permitted_uri_chars'] = 'a-z 0-9~%.:_\-';
+$config['allow_get_array'] = TRUE;
+$config['log_threshold'] = 1;
+$config['log_file_extension'] = 'php';
+$config['log_file_permissions'] = 0600;
+$config['log_date_format'] = 'Y-m-d H:i:s';
+$config['encryption_key'] = 'REPLACE_WITH_A_RANDOM_SECRET_KEY';
+$config['sess_driver'] = 'files';
+$config['sess_cookie_name'] = 'psb_session';
+$config['sess_samesite'] = 'Lax';
+$config['sess_expiration'] = 7200;
+$config['sess_save_path'] = NULL;
+$config['sess_match_ip'] = FALSE;
+$config['sess_time_to_update'] = 300;
+$config['sess_regenerate_destroy'] = TRUE;
+$config['cookie_secure'] = TRUE;
+$config['cookie_httponly'] = TRUE;
+$config['cookie_samesite'] = 'Lax';
+$config['csrf_protection'] = TRUE;
+$config['csrf_token_name'] = 'csrf_psb';
+$config['csrf_cookie_name'] = 'csrf_psb_cookie';
+$config['csrf_expire'] = 7200;
+$config['csrf_regenerate'] = TRUE;
+$config['csrf_exclude_uris'] = array();
+$config['compress_output'] = FALSE;
+$config['time_reference'] = 'local';
+$config['rewrite_short_tags'] = FALSE;
+$config['global_xss_filtering'] = FALSE;
+$config['proxy_ips'] = '';

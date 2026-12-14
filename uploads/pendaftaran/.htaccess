@@ -1,0 +1,5 @@
+# Cegah akses langsung ke dokumen pribadi. Buat endpoint download terautentikasi untuk admin jika diperlukan.
+Require all denied
+<IfModule mod_access_compat.c>
+    Deny from all
+</IfModule>
