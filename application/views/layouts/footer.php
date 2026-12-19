@@ -22,10 +22,11 @@ $ikonSosmed = function ($nama) {
 };
 
 $navigasi = [
-    ['Beranda', $url['beranda']], ['Tentang Pesantren', site_url('tentang')], ['Cek Status', site_url('cek-status')], ['Alur Pendaftaran', site_url('alur')],
-    ['Persyaratan', site_url('persyaratan')], ['Jadwal', site_url('jadwal')], ['Pengumuman', site_url('pengumuman')],
-    ['Blog', site_url('blog')], ['Kontak', site_url('kontak')], ['Kebijakan Privasi', site_url('kebijakan-privasi')],
+    ['Beranda', $url['beranda']],
+    ['Tentang', site_url('tentang')],
+    ['Kebijakan Privasi', site_url('kebijakan-privasi')],
     ['Syarat dan Ketentuan', site_url('syarat-ketentuan')],
+    ['Kontak', site_url('kontak')],
 ];
 ?>
 </main>

@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /santri/
+Disallow: /login
+Disallow: /register
+Disallow: /administrator
+Disallow: /cek-status
+Disallow: /api/
+Disallow: /ai-chat/
+
+Content-Signal: search=yes, ai-train=no
+Sitemap: https://psb.allathifiyyah.com/sitemap.xml

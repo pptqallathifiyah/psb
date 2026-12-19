@@ -16,7 +16,6 @@ $title = !empty($judul_halaman)
 // kunci => [label, URL]
 $menu = [
     'beranda'     => ['Beranda',     site_url('beranda')],
-    'tentang'     => ['Tentang',     site_url('tentang')],
     'cek-status'  => ['Cek Status',  site_url('cek-status')],
     'alur'        => ['Alur',        site_url('alur')],
     'persyaratan' => ['Persyaratan', site_url('persyaratan')],
