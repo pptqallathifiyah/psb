@@ -278,6 +278,29 @@ $dataGrafikKabupaten = array_map(function ($r) {
 </script>
 <?php endif; ?>
 
+<section class="bg-white py-12 sm:py-14" aria-labelledby="info-resmi-heading">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-emerald-800">Informasi resmi</p>
+            <h2 id="info-resmi-heading" class="mt-2 font-serif text-2xl font-bold text-emerald-950 sm:text-3xl">Tentang pesantren dan layanan PSB</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">Pelajari profil lembaga, cara menghubungi panitia, dan ketentuan penggunaan portal.</p>
+        </div>
+        <nav class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Informasi resmi pesantren">
+            <a href="<?= html_escape(site_url('tentang')); ?>" class="group flex items-center justify-between rounded-xl border border-stone-200 p-4 font-semibold text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800">
+                <span>Tentang Pesantren</span><span class="icon-[ph--arrow-up-right] text-lg text-emerald-700 transition group-hover:translate-x-0.5"></span>
+            </a>
+            <a href="<?= html_escape(site_url('kontak')); ?>" class="group flex items-center justify-between rounded-xl border border-stone-200 p-4 font-semibold text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800">
+                <span>Kontak Panitia</span><span class="icon-[ph--arrow-up-right] text-lg text-emerald-700 transition group-hover:translate-x-0.5"></span>
+            </a>
+            <a href="<?= html_escape(site_url('kebijakan-privasi')); ?>" class="group flex items-center justify-between rounded-xl border border-stone-200 p-4 font-semibold text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800">
+                <span>Kebijakan Privasi</span><span class="icon-[ph--arrow-up-right] text-lg text-emerald-700 transition group-hover:translate-x-0.5"></span>
+            </a>
+            <a href="<?= html_escape(site_url('syarat-ketentuan')); ?>" class="group flex items-center justify-between rounded-xl border border-stone-200 p-4 font-semibold text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800">
+                <span>Syarat dan Ketentuan</span><span class="icon-[ph--arrow-up-right] text-lg text-emerald-700 transition group-hover:translate-x-0.5"></span>
+            </a>
+        </nav>
+    </div>
+</section>
 
 <section class="bg-amber-50 py-12">
     <div class="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">

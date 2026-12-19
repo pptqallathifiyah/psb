@@ -14,6 +14,7 @@ class Agent_discovery extends CI_Controller
 
     public function robots()
     {
+        $this->clear_buffered_output();
         $body = "User-agent: *\n"
             . "Allow: /\n"
             . "Disallow: /admin/\n"
@@ -34,6 +35,8 @@ class Agent_discovery extends CI_Controller
 
     public function sitemap()
     {
+        // Any accidental whitespace emitted before CI renders this response breaks the XML declaration.
+        $this->clear_buffered_output();
         $static = [
             '', 'tentang', 'alur', 'persyaratan', 'jadwal', 'pengumuman', 'blog', 'kontak',
             'kebijakan-privasi', 'syarat-ketentuan',
@@ -72,6 +75,7 @@ class Agent_discovery extends CI_Controller
 
     public function llms()
     {
+        $this->clear_buffered_output();
         $site = $this->public_layout->site();
         $pages = [
             ['Beranda', base_url(), $site['meta_deskripsi']],
@@ -106,6 +110,7 @@ class Agent_discovery extends CI_Controller
 
     public function server_card()
     {
+        $this->clear_buffered_output();
         $site = $this->public_layout->site();
         $card = [
             '$schema' => 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json',
@@ -243,5 +248,12 @@ class Agent_discovery extends CI_Controller
     {
         return $this->output->set_status_header(400)->set_content_type('application/json', 'UTF-8')
             ->set_output(json_encode(['jsonrpc' => '2.0', 'id' => $id, 'error' => ['code' => $code, 'message' => $message]]));
+    }
+
+    private function clear_buffered_output()
+    {
+        while (ob_get_level() > 0) {
+            if (!@ob_end_clean()) break;
+        }
     }
 }

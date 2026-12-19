@@ -14142,6 +14142,10 @@
       --tw-translate-x: calc(var(--spacing) * -1);
       translate: var(--tw-translate-x) var(--tw-translate-y);
     }
+    .group-hover\:translate-x-0\.5:is(:where(.group):hover *) {
+      --tw-translate-x: calc(var(--spacing) * 0.5);
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
     .group-hover\:scale-105:is(:where(.group):hover *) {
       --tw-scale-x: 105%;
       --tw-scale-y: 105%;
@@ -14499,6 +14503,9 @@
     }
     .hover\:border-emerald-300:hover {
       border-color: var(--color-emerald-300);
+    }
+    .hover\:border-emerald-700:hover {
+      border-color: var(--color-emerald-700);
     }
     .hover\:border-emerald-700\/30:hover {
       border-color: color-mix(in srgb, oklch(50.8% 0.118 165.612) 30%, transparent);

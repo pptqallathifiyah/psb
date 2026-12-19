@@ -199,6 +199,12 @@ $navigasi = [
     'use strict';
     const context = document.modelContext || (typeof navigator !== 'undefined' && navigator.modelContext);
     if (!context || typeof context.registerTool !== 'function') return;
+    const registerTool = function (tool) {
+        if (typeof navigator !== 'undefined' && navigator.modelContext) {
+            return navigator.modelContext.registerTool(tool);
+        }
+        return document.modelContext.registerTool(tool);
+    };
 
     const pages = {
         beranda: '<?= html_escape(base_url()); ?>',
@@ -218,13 +224,13 @@ $navigasi = [
     };
     (async function () {
       try {
-        await context.registerTool({
+        await registerTool({
             name: 'get_psb_public_information',
             description: 'Membaca nama pesantren, kontak, dan tautan halaman publik PSB.',
             inputSchema: { type: 'object', properties: {}, additionalProperties: false },
             execute: async function () { return JSON.stringify(publicInfo); }
         });
-        await context.registerTool({
+        await registerTool({
             name: 'open_psb_information_page',
             description: 'Membuka halaman informasi publik PSB yang dipilih.',
             inputSchema: {

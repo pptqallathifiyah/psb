@@ -39,7 +39,7 @@ $contactPoint = [];
 if ($site['email'] !== '') $contactPoint['email'] = $site['email'];
 if ($site['wa_num'] !== '') $contactPoint['telephone'] = '+' . ltrim(preg_replace('/\D+/', '', (string) $site['wa_num']), '+');
 $organization = [
-    '@type' => 'EducationalOrganization',
+    '@type' => ['Organization', 'EducationalOrganization'],
     '@id' => $orgId,
     'name' => $site['nama_pesantren'],
     'url' => base_url(),
