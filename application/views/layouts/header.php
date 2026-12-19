@@ -22,8 +22,17 @@ $menu = [
     'jadwal'      => ['Jadwal',      site_url('jadwal')],
     'pengumuman'  => ['Pengumuman',  site_url('pengumuman')],
     'blog'        => ['Blog',        site_url('blog')],
+    'tentang'     => ['Tentang Pesantren', site_url('tentang')],
+    'kebijakan-privasi' => ['Kebijakan Privasi', site_url('kebijakan-privasi')],
+    'syarat-ketentuan' => ['Syarat dan Ketentuan', site_url('syarat-ketentuan')],
     'kontak'      => ['Kontak',      site_url('kontak')],
 ];
+$menuGrup = [
+    'Pendaftaran' => ['cek-status', 'alur', 'persyaratan', 'jadwal'],
+    'Informasi' => ['pengumuman', 'blog', 'tentang', 'kebijakan-privasi', 'syarat-ketentuan'],
+];
+$menuBeranda = $menu['beranda'];
+$menuKontak = $menu['kontak'];
 
 $inisial = strtoupper(mb_substr($site['nama_pesantren'], 0, 1));
 $canonical = !empty($canonical_url) ? $canonical_url : current_url();
@@ -144,11 +153,26 @@ $jsonLd = json_encode([
         .nav-link::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:-1px;height:3px;background:#d97706;transform:scaleX(0);transition:transform .2s}
         .nav-link:hover,.nav-link.is-active{color:#065f46}
         .nav-link.is-active::after{transform:scaleX(1)}
+        .nav-dropdown{position:relative;display:flex;align-items:stretch}
+        .nav-dropdown-trigger{border:0;background:transparent;font-family:inherit}
+        .nav-dropdown-caret{margin-left:.35rem;transform:rotate(90deg);transition:transform .18s}
+        .nav-dropdown-menu{position:absolute;top:calc(100% - 1px);left:0;z-index:60;display:none;min-width:14rem;padding:.5rem;border:1px solid #e7e5e4;border-radius:.85rem;background:#fff;box-shadow:0 14px 35px rgba(28,25,23,.14)}
+        .nav-dropdown:hover>.nav-dropdown-menu,.nav-dropdown:focus-within>.nav-dropdown-menu{display:block}
+        .nav-dropdown-item{display:flex;align-items:center;min-height:2.6rem;padding:.55rem .75rem;border-radius:.6rem;color:#44403c;font-size:.875rem;font-weight:600;transition:background .15s,color .15s}
+        .nav-dropdown-item:hover,.nav-dropdown-item:focus-visible{background:#ecfdf5;color:#065f46;outline:none}
+        .nav-dropdown-item.is-active{background:#ecfdf5;color:#065f46}
 
         /* Menu seluler */
         .mnav-link{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1rem;font-weight:600;color:#292524;border-left:3px solid transparent}
         .mnav-link:hover{background:#f5f5f4}
         .mnav-link.is-active{color:#065f46;background:#ecfdf5;border-left-color:#d97706}
+        .mnav-group>summary{list-style:none;cursor:pointer}
+        .mnav-group>summary::-webkit-details-marker{display:none}
+        .mnav-caret{transition:transform .18s}
+        .mnav-group[open] .mnav-caret{transform:rotate(90deg)}
+        .mnav-submenu{padding:.25rem 0 .5rem 1rem;background:#fafaf9}
+        .mnav-submenu a{display:block;padding:.65rem 1rem;color:#57534e;font-size:.9rem}
+        .mnav-submenu a:hover,.mnav-submenu a.is-active{color:#065f46;background:#ecfdf5}
 
         /* Timeline jadwal */
         .tl{position:relative;padding-left:3.25rem}
@@ -219,15 +243,28 @@ $jsonLd = json_encode([
         </a>
 
         <nav class="hidden items-stretch lg:flex" aria-label="Menu utama">
-            <?php foreach ($menu as $kunci => $m): ?>
-                <a
-                    href="<?= html_escape($m[1]); ?>"
-                    data-menu="<?= $kunci; ?>"
-                    class="nav-link<?= $menu_aktif === $kunci ? ' is-active' : ''; ?>"
-                >
-                    <?= html_escape($m[0]); ?>
-                </a>
+            <a href="<?= html_escape($menuBeranda[1]); ?>" data-menu="beranda" class="nav-link<?= $menu_aktif === 'beranda' ? ' is-active' : ''; ?>">
+                <?= html_escape($menuBeranda[0]); ?>
+            </a>
+            <?php foreach ($menuGrup as $label => $itemKeys): ?>
+                <?php $aktifGrup = in_array($menu_aktif, $itemKeys, true); ?>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-link nav-dropdown-trigger<?= $aktifGrup ? ' is-active' : ''; ?>" aria-haspopup="true" aria-label="Menu <?= html_escape($label); ?>">
+                        <?= html_escape($label); ?><span class="icon-[ph--caret-right] nav-dropdown-caret" aria-hidden="true"></span>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <?php foreach ($itemKeys as $kunci): ?>
+                            <?php $m = $menu[$kunci]; ?>
+                            <a href="<?= html_escape($m[1]); ?>" data-menu="<?= html_escape($kunci); ?>" class="nav-dropdown-item<?= $menu_aktif === $kunci ? ' is-active' : ''; ?>">
+                                <?= html_escape($m[0]); ?>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
             <?php endforeach; ?>
+            <a href="<?= html_escape($menuKontak[1]); ?>" data-menu="kontak" class="nav-link<?= $menu_aktif === 'kontak' ? ' is-active' : ''; ?>">
+                <?= html_escape($menuKontak[0]); ?>
+            </a>
         </nav>
 
         <div class="hidden items-center gap-2 lg:flex">
@@ -261,16 +298,28 @@ $jsonLd = json_encode([
     <!-- Menu seluler -->
     <div id="menu-mobile" class="hidden overflow-y-auto border-t border-stone-200 bg-white shadow-lg lg:hidden" style="max-height:calc(100vh - 4rem)">
         <nav class="py-2" aria-label="Menu seluler">
-            <?php foreach ($menu as $kunci => $m): ?>
-                <a
-                    href="<?= html_escape($m[1]); ?>"
-                    data-menu="<?= $kunci; ?>"
-                    class="mnav-link<?= $menu_aktif === $kunci ? ' is-active' : ''; ?>"
-                >
-                    <?= html_escape($m[0]); ?>
-                    <span class="icon-[ph--caret-right] text-base text-stone-300"></span>
-                </a>
+            <a href="<?= html_escape($menuBeranda[1]); ?>" data-menu="beranda" class="mnav-link<?= $menu_aktif === 'beranda' ? ' is-active' : ''; ?>">
+                <?= html_escape($menuBeranda[0]); ?><span class="icon-[ph--caret-right] text-base text-stone-300"></span>
+            </a>
+            <?php foreach ($menuGrup as $label => $itemKeys): ?>
+                <?php $aktifGrup = in_array($menu_aktif, $itemKeys, true); ?>
+                <details class="mnav-group">
+                    <summary class="mnav-link<?= $aktifGrup ? ' is-active' : ''; ?>">
+                        <?= html_escape($label); ?><span class="icon-[ph--caret-right] mnav-caret text-base text-stone-400"></span>
+                    </summary>
+                    <div class="mnav-submenu">
+                        <?php foreach ($itemKeys as $kunci): ?>
+                            <?php $m = $menu[$kunci]; ?>
+                            <a href="<?= html_escape($m[1]); ?>" data-menu="<?= html_escape($kunci); ?>" class="<?= $menu_aktif === $kunci ? 'is-active' : ''; ?>">
+                                <?= html_escape($m[0]); ?>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </details>
             <?php endforeach; ?>
+            <a href="<?= html_escape($menuKontak[1]); ?>" data-menu="kontak" class="mnav-link<?= $menu_aktif === 'kontak' ? ' is-active' : ''; ?>">
+                <?= html_escape($menuKontak[0]); ?><span class="icon-[ph--caret-right] text-base text-stone-300"></span>
+                </a>
         </nav>
 
         <div class="grid grid-cols-2 gap-3 border-t border-stone-100 p-4">

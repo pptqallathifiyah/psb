@@ -160,7 +160,7 @@ class Landing extends CI_Controller
         $this->public_layout->render('landing/informasi_statis', [
             'judul_halaman' => 'Kebijakan Privasi',
             'meta_deskripsi' => 'Informasi mengenai penggunaan data pada portal PSB ' . $site['nama_pesantren'] . '.',
-            'menu_aktif' => '',
+            'menu_aktif' => 'kebijakan-privasi',
             'subjudul_halaman' => 'Ringkasan pengelolaan informasi dalam proses penerimaan santri baru.',
             'paragraf_halaman' => [
                 'Portal PSB dapat meminta data identitas dan kontak calon santri, biodata, informasi keluarga, alamat, sekolah asal, serta dokumen yang diperlukan dalam proses pendaftaran.',
@@ -177,7 +177,7 @@ class Landing extends CI_Controller
         $this->public_layout->render('landing/informasi_statis', [
             'judul_halaman' => 'Syarat dan Ketentuan',
             'meta_deskripsi' => 'Ketentuan penggunaan portal PSB ' . $site['nama_pesantren'] . '.',
-            'menu_aktif' => '',
+            'menu_aktif' => 'syarat-ketentuan',
             'subjudul_halaman' => 'Panduan penggunaan portal Penerimaan Santri Baru.',
             'paragraf_halaman' => [
                 'Gunakan portal ini untuk memperoleh informasi PSB, membuat akun pendaftar, mengisi formulir, mengirim dokumen, dan memantau proses pendaftaran.',
