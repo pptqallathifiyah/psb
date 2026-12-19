@@ -75,6 +75,15 @@ $dataGrafikKabupaten = array_map(function ($r) {
     </div>
 </section>
 
+<section class="border-b border-stone-200 bg-white py-6" aria-label="Tautan informasi resmi">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 text-sm font-semibold sm:px-6 lg:px-8">
+        <a href="<?= html_escape(site_url('tentang')); ?>" class="text-emerald-900 hover:text-emerald-700">Tentang Pesantren</a>
+        <a href="<?= html_escape(site_url('kontak')); ?>" class="text-emerald-900 hover:text-emerald-700">Kontak Panitia</a>
+        <a href="<?= html_escape(site_url('kebijakan-privasi')); ?>" class="text-emerald-900 hover:text-emerald-700">Kebijakan Privasi</a>
+        <a href="<?= html_escape(site_url('syarat-ketentuan')); ?>" class="text-emerald-900 hover:text-emerald-700">Syarat dan Ketentuan</a>
+    </div>
+</section>
+
 <section class="bg-white py-14 sm:py-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -277,30 +286,6 @@ $dataGrafikKabupaten = array_map(function ($r) {
 })();
 </script>
 <?php endif; ?>
-
-<section class="bg-white py-12 sm:py-14" aria-labelledby="info-resmi-heading">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-            <p class="text-xs font-bold uppercase tracking-[.18em] text-emerald-800">Informasi resmi</p>
-            <h2 id="info-resmi-heading" class="mt-2 font-serif text-2xl font-bold text-emerald-950 sm:text-3xl">Tentang pesantren dan layanan PSB</h2>
-            <p class="mt-2 text-sm leading-6 text-stone-600">Pelajari profil lembaga, cara menghubungi panitia, dan ketentuan penggunaan portal.</p>
-        </div>
-        <nav class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Informasi resmi pesantren">
-            <a href="<?= html_escape(site_url('tentang')); ?>" class="group flex items-center justify-between rounded-xl border border-stone-200 p-4 font-semibold text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800">
-                <span>Tentang Pesantren</span><span class="icon-[ph--arrow-up-right] text-lg text-emerald-700 transition group-hover:translate-x-0.5"></span>
-            </a>
-            <a href="<?= html_escape(site_url('kontak')); ?>" class="group flex items-center justify-between rounded-xl border border-stone-200 p-4 font-semibold text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800">
-                <span>Kontak Panitia</span><span class="icon-[ph--arrow-up-right] text-lg text-emerald-700 transition group-hover:translate-x-0.5"></span>
-            </a>
-            <a href="<?= html_escape(site_url('kebijakan-privasi')); ?>" class="group flex items-center justify-between rounded-xl border border-stone-200 p-4 font-semibold text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800">
-                <span>Kebijakan Privasi</span><span class="icon-[ph--arrow-up-right] text-lg text-emerald-700 transition group-hover:translate-x-0.5"></span>
-            </a>
-            <a href="<?= html_escape(site_url('syarat-ketentuan')); ?>" class="group flex items-center justify-between rounded-xl border border-stone-200 p-4 font-semibold text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800">
-                <span>Syarat dan Ketentuan</span><span class="icon-[ph--arrow-up-right] text-lg text-emerald-700 transition group-hover:translate-x-0.5"></span>
-            </a>
-        </nav>
-    </div>
-</section>
 
 <section class="bg-amber-50 py-12">
     <div class="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
