@@ -16,6 +16,7 @@ $title = !empty($judul_halaman)
 // kunci => [label, URL]
 $menu = [
     'beranda'     => ['Beranda',     site_url('beranda')],
+    'tentang'     => ['Tentang',     site_url('tentang')],
     'cek-status'  => ['Cek Status',  site_url('cek-status')],
     'alur'        => ['Alur',        site_url('alur')],
     'persyaratan' => ['Persyaratan', site_url('persyaratan')],
@@ -26,6 +27,88 @@ $menu = [
 ];
 
 $inisial = strtoupper(mb_substr($site['nama_pesantren'], 0, 1));
+$canonical = !empty($canonical_url) ? $canonical_url : current_url();
+$orgId = base_url('#organization');
+$siteId = base_url('#website');
+$sameAs = [];
+foreach (($sosial_media ?? []) as $media) {
+    $mediaUrl = isset($media->url) ? url_aman($media->url) : '';
+    if (preg_match('#^https?://#i', $mediaUrl)) $sameAs[] = $mediaUrl;
+}
+$contactPoint = [];
+if ($site['email'] !== '') $contactPoint['email'] = $site['email'];
+if ($site['wa_num'] !== '') $contactPoint['telephone'] = '+' . ltrim(preg_replace('/\D+/', '', (string) $site['wa_num']), '+');
+$organization = [
+    '@type' => 'EducationalOrganization',
+    '@id' => $orgId,
+    'name' => $site['nama_pesantren'],
+    'url' => base_url(),
+    'description' => $site['deskripsi'] !== '' ? $site['deskripsi'] : $site['meta_deskripsi'],
+];
+if ($site['email'] !== '') $organization['email'] = $site['email'];
+if (!empty($contactPoint['telephone'])) $organization['telephone'] = $contactPoint['telephone'];
+if ($site['logo_url'] !== '') $organization['logo'] = $site['logo_url'];
+if ($sameAs) $organization['sameAs'] = array_values(array_unique($sameAs));
+if ($contactPoint) {
+    $organization['contactPoint'] = [[
+        '@type' => 'ContactPoint',
+        'contactType' => 'informasi penerimaan santri baru',
+        'availableLanguage' => ['Indonesian'],
+    ] + $contactPoint];
+}
+if ($site['alamat'] !== '') {
+    $address = [
+        '@type' => 'PostalAddress',
+        'streetAddress' => $site['alamat_jalan'],
+        'addressLocality' => $site['kabupaten'],
+        'addressRegion' => $site['provinsi'],
+        'postalCode' => $site['kode_pos'],
+        'addressCountry' => 'ID',
+    ];
+    $organization['address'] = array_filter($address, function ($value) {
+        return $value !== '' && $value !== null;
+    });
+}
+$schemaGraph = [
+    $organization,
+    [
+        '@type' => 'WebSite',
+        '@id' => $siteId,
+        'url' => base_url(),
+        'name' => $site['nama_website'],
+        'publisher' => ['@id' => $orgId],
+        'inLanguage' => 'id-ID',
+    ],
+    [
+        '@type' => 'WebPage',
+        '@id' => $canonical . '#webpage',
+        'url' => $canonical,
+        'name' => $title,
+        'description' => $meta_deskripsi,
+        'isPartOf' => ['@id' => $siteId],
+        'about' => ['@id' => $orgId],
+        'inLanguage' => 'id-ID',
+    ],
+];
+$articleData = $tulisan ?? $item ?? null;
+if ($articleData && !empty($og_type) && $og_type === 'article') {
+    $article = [
+        '@type' => 'Article',
+        'headline' => $title,
+        'description' => $meta_deskripsi,
+        'mainEntityOfPage' => ['@id' => $canonical . '#webpage'],
+        'publisher' => ['@id' => $orgId],
+        'inLanguage' => 'id-ID',
+    ];
+    $published = $articleData->diterbitkan_pada ?? $articleData->tanggal_pengumuman ?? $articleData->created_at ?? null;
+    if ($published && strtotime((string) $published)) $article['datePublished'] = date(DATE_ATOM, strtotime((string) $published));
+    if (!empty($articleData->gambar_sampul)) $article['image'] = url_media($articleData->gambar_sampul);
+    $schemaGraph[] = $article;
+}
+$jsonLd = json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => $schemaGraph,
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -36,14 +119,15 @@ $inisial = strtoupper(mb_substr($site['nama_pesantren'], 0, 1));
     <title><?= html_escape($title); ?></title>
     <meta name="description" content="<?= html_escape($meta_deskripsi); ?>">
     <meta name="theme-color" content="#064e3b">
-    <link rel="canonical" href="<?= html_escape(current_url()); ?>">
+    <link rel="canonical" href="<?= html_escape($canonical); ?>">
     <?php if ($site['favicon_url']): ?><link rel="icon" href="<?= html_escape($site['favicon_url']); ?>"><?php endif; ?>
+    <script type="application/ld+json"><?= $jsonLd ?: '{}'; ?></script>
 
     <meta property="og:type" content="<?= html_escape($og_type); ?>">
     <meta property="og:site_name" content="<?= html_escape($site['nama_website']); ?>">
     <meta property="og:title" content="<?= html_escape($title); ?>">
     <meta property="og:description" content="<?= html_escape($meta_deskripsi); ?>">
-    <meta property="og:url" content="<?= html_escape(current_url()); ?>">
+    <meta property="og:url" content="<?= html_escape($canonical); ?>">
     <?php if (!empty($meta_gambar)): ?><meta property="og:image" content="<?= html_escape($meta_gambar); ?>"><?php endif; ?>
 
     <!-- CSS Tailwind hasil build -->

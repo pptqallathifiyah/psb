@@ -53,6 +53,12 @@ $route['default_controller']                = 'landing';
 $route['404_override']                      = 'notfound';
 $route['translate_uri_dashes']              = FALSE;
 
+$route['robots.txt'] = 'agent_discovery/robots';
+$route['sitemap.xml'] = 'agent_discovery/sitemap';
+$route['llms.txt'] = 'agent_discovery/llms';
+$route['mcp'] = 'agent_discovery/mcp';
+$route['.well-known/mcp/server-card.json'] = 'agent_discovery/server_card';
+
 $route['ai-chat/start']['POST'] = 'ai_chat/start';
 $route['ai-chat/send']['POST']  = 'ai_chat/send';
 $route['api/internal/accepted-students']['GET'] = 'Api/Integrasi/accepted_students';
@@ -83,6 +89,9 @@ $route['admin/ai-chat/settings/simpan'] = 'admin/ai_chat/settings_save';
 $route['pengumuman/lampiran/(:num)'] = 'pengumuman_file/publik/$1';
 $route['wilayah/kabupaten-kota'] = 'wilayah/kabupaten_kota';
 $route['beranda'] = 'landing/index';
+$route['tentang'] = 'landing/tentang';
+$route['kebijakan-privasi'] = 'landing/kebijakan_privasi';
+$route['syarat-ketentuan'] = 'landing/syarat_ketentuan';
 $route['cek-status'] = 'landing/cek_status';
 $route['alur'] = 'landing/alur';
 $route['persyaratan'] = 'landing/persyaratan';

@@ -179,6 +179,18 @@ class Landing_model extends CI_Model
             ->get('pengumuman_psb')->result();
     }
 
+    /** Semua pengumuman publik yang layak masuk sitemap dan indeks AI. */
+    public function get_pengumuman_publik_untuk_indeks()
+    {
+        $this->scope_pengumuman();
+
+        return $this->db->select('slug, tanggal_pengumuman')
+            ->where('slug IS NOT NULL', null, false)
+            ->where("TRIM(slug) <> ''", null, false)
+            ->order_by('tanggal_pengumuman', 'DESC')
+            ->get('pengumuman_psb')->result();
+    }
+
     public function get_pengumuman_by_slug($slug)
     {
         $this->scope_pengumuman();
@@ -244,6 +256,35 @@ class Landing_model extends CI_Model
                 u.nama_lengkap AS penulis_nama, SUBSTRING(b.isi, 1, 600) AS cuplikan', false)
             ->order_by('COALESCE(b.diterbitkan_pada, b.created_at)', 'DESC', false)
             ->limit((int) $limit)
+            ->get()->result();
+    }
+
+    /** Semua artikel terbit beserta kategorinya untuk sitemap dan indeks AI. */
+    public function get_blog_publik_untuk_indeks()
+    {
+        $this->join_blog();
+        $this->scope_blog();
+
+        return $this->db->select('b.slug, k.slug AS kategori_slug, COALESCE(b.diterbitkan_pada, b.created_at) AS tanggal_publikasi', false)
+            ->where('b.slug IS NOT NULL', null, false)
+            ->where("TRIM(b.slug) <> ''", null, false)
+            ->where('k.slug IS NOT NULL', null, false)
+            ->where("TRIM(k.slug) <> ''", null, false)
+            ->order_by('COALESCE(b.diterbitkan_pada, b.created_at)', 'DESC', false)
+            ->get()->result();
+    }
+
+    /** Kategori yang memiliki setidaknya satu artikel publik. */
+    public function get_kategori_blog_publik_untuk_indeks()
+    {
+        $this->join_blog();
+        $this->scope_blog();
+
+        return $this->db->select('k.slug, MAX(COALESCE(b.diterbitkan_pada, b.created_at)) AS tanggal_publikasi', false)
+            ->where('k.slug IS NOT NULL', null, false)
+            ->where("TRIM(k.slug) <> ''", null, false)
+            ->group_by('k.id, k.slug')
+            ->order_by('tanggal_publikasi', 'DESC')
             ->get()->result();
     }
 

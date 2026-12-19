@@ -4,6 +4,8 @@
 
     # Hide framework, dependency, and private project files from direct access.
     RewriteRule ^(application|system|vendor|database|node_modules)(/|$) - [F,L,NC]
+    # The public MCP discovery document is routed through CI3, not served as a hidden file.
+    RewriteRule ^\.well-known/mcp/server-card\.json$ index.php/agent_discovery/server_card [L,QSA,NC]
     RewriteRule (^|/)\. - [F,L]
     RewriteRule \.(sql|md|lock)$ - [F,L,NC]
     RewriteRule ^(composer\.json|package(-lock)?\.json|readme\.rst|license\.txt)$ - [F,L,NC]

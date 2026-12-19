@@ -22,9 +22,10 @@ $ikonSosmed = function ($nama) {
 };
 
 $navigasi = [
-    ['Beranda', $url['beranda']], ['Cek Status', site_url('cek-status')], ['Alur Pendaftaran', site_url('alur')],
+    ['Beranda', $url['beranda']], ['Tentang Pesantren', site_url('tentang')], ['Cek Status', site_url('cek-status')], ['Alur Pendaftaran', site_url('alur')],
     ['Persyaratan', site_url('persyaratan')], ['Jadwal', site_url('jadwal')], ['Pengumuman', site_url('pengumuman')],
-    ['Blog', site_url('blog')], ['Kontak', site_url('kontak')],
+    ['Blog', site_url('blog')], ['Kontak', site_url('kontak')], ['Kebijakan Privasi', site_url('kebijakan-privasi')],
+    ['Syarat dan Ketentuan', site_url('syarat-ketentuan')],
 ];
 ?>
 </main>
@@ -191,6 +192,57 @@ $navigasi = [
 
     window.addEventListener('resize', perbarui);
     perbarui();
+})();
+</script>
+<script>
+(function () {
+    'use strict';
+    const context = document.modelContext || (typeof navigator !== 'undefined' && navigator.modelContext);
+    if (!context || typeof context.registerTool !== 'function') return;
+
+    const pages = {
+        beranda: '<?= html_escape(base_url()); ?>',
+        tentang: '<?= html_escape(site_url('tentang')); ?>',
+        alur: '<?= html_escape(site_url('alur')); ?>',
+        persyaratan: '<?= html_escape(site_url('persyaratan')); ?>',
+        jadwal: '<?= html_escape(site_url('jadwal')); ?>',
+        pengumuman: '<?= html_escape(site_url('pengumuman')); ?>',
+        berita: '<?= html_escape(site_url('blog')); ?>',
+        kontak: '<?= html_escape(site_url('kontak')); ?>'
+    };
+    const publicInfo = {
+        pesantren: <?= json_encode($site['nama_pesantren'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
+        email: <?= json_encode($site['email'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
+        whatsapp: <?= json_encode($site['wa'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
+        pages: pages
+    };
+    (async function () {
+      try {
+        await context.registerTool({
+            name: 'get_psb_public_information',
+            description: 'Membaca nama pesantren, kontak, dan tautan halaman publik PSB.',
+            inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+            execute: async function () { return JSON.stringify(publicInfo); }
+        });
+        await context.registerTool({
+            name: 'open_psb_information_page',
+            description: 'Membuka halaman informasi publik PSB yang dipilih.',
+            inputSchema: {
+                type: 'object',
+                properties: { page: { type: 'string', enum: Object.keys(pages), description: 'Halaman publik yang akan dibuka.' } },
+                required: ['page'],
+                additionalProperties: false
+            },
+            execute: async function ({ page }) {
+                if (!Object.prototype.hasOwnProperty.call(pages, page)) throw new Error('Halaman tidak tersedia.');
+                window.location.assign(pages[page]);
+                return 'Membuka halaman informasi publik.';
+            }
+        });
+      } catch (error) {
+        // WebMCP masih eksperimental dan tidak tersedia pada sebagian besar browser.
+      }
+    })();
 })();
 </script>
 <?= $extra_js; ?>

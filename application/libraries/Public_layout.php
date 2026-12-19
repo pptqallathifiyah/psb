@@ -48,31 +48,13 @@ class Public_layout
         $namaWebsite   = $val('nama_website', 'Sistem Penerimaan Santri Baru');
         $namaPesantren = $val('nama_pesantren', $namaWebsite);
         $noWa          = $val('no_wa');
-        // Gabungkan alamat dari beberapa kolom pengaturan
-        $bagianAlamat = [];
-        foreach (['kecamatan', 'kabupaten'] as $k) {
+        // Bentuk alamat publik dan alamat terstruktur dari sumber setelan yang sama.
+        $barisAlamat = [];
+        foreach (['alamat_jalan', 'rt', 'rw', 'desa', 'kecamatan', 'kabupaten', 'provinsi', 'kode_pos'] as $k) {
             $v = $val($k);
-
-            // Untuk kabupaten/kota, buang awalan "Kabupaten", "Kab.", atau "Kota"
-            if ($k === 'kabupaten') {
-                $v = trim(preg_replace('/^(kabupaten|kab\.?|kota)\s+/i', '', $v));
-            }
-
-            if ($v !== '') {
-                $bagianAlamat[] = $v;
-            }
+            if ($v !== '') $barisAlamat[] = $v;
         }
-
-        if (!empty($bagianAlamat)) {
-            $bagianAlamat[] = 'ID';
-        }
-
-        $kodePos = $val('kode_pos');
-        if ($kodePos !== '') {
-            $bagianAlamat[] = $kodePos;
-        }
-
-        $alamatLengkap = implode(', ', $bagianAlamat);
+        $alamatLengkap = implode(', ', $barisAlamat);
 
         $this->site = [
             'nama_website'    => $namaWebsite,
@@ -91,6 +73,12 @@ class Public_layout
             'wa_num'          => nomor_wa($noWa),
             'email'           => $val('email'),
             'alamat'          => $alamatLengkap,
+            'alamat_jalan'    => $val('alamat_jalan', $val('alamat')),
+            'desa'            => $val('desa'),
+            'kecamatan'       => $val('kecamatan'),
+            'kabupaten'       => $val('kabupaten'),
+            'provinsi'        => $val('provinsi'),
+            'kode_pos'        => $val('kode_pos'),
         ];
 
         return $this->site;
@@ -115,12 +103,16 @@ class Public_layout
             'meta_deskripsi' => $site['meta_deskripsi'],
             'meta_gambar'    => $site['og_gambar_url'] !== '' ? $site['og_gambar_url'] : $site['logo_url'],
             'og_type'        => 'website',
+            'canonical_url'  => current_url(),
             'menu_aktif'     => '',
             'extra_head'     => '',
             'extra_js'       => '',
         ];
 
         $data = array_merge($default, $data);
+        if ($data['menu_aktif'] === 'beranda') {
+            $data['canonical_url'] = base_url();
+        }
 
         if ($data['meta_gambar'] === '' || $data['meta_gambar'] === null) {
             $data['meta_gambar'] = $default['meta_gambar'];
@@ -132,6 +124,9 @@ class Public_layout
         $data['url']            = $this->urls();
         $data['sosial_media']   = $this->CI->public_model->get_sosial_media();
         $data['tautan_aplikasi'] = $this->CI->public_model->get_tautan_aplikasi();
+
+        // Tautan dokumentasi agen juga dapat ditemukan dari respons HTML.
+        $this->CI->output->set_header('Link: <' . base_url('llms.txt') . '>; rel="alternate"; type="text/plain"');
 
         $this->CI->load->view('layouts/header', $data);
         $this->CI->load->view($view, $data);

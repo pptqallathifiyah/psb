@@ -13250,6 +13250,10 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
+  .tracking-\[\.14em\] {
+    --tw-tracking: .14em;
+    letter-spacing: .14em;
+  }
   .tracking-\[\.16em\] {
     --tw-tracking: .16em;
     letter-spacing: .16em;
@@ -14654,6 +14658,9 @@
       .hover\:bg-slate-200\/70:hover {
         background-color: color-mix(in oklab, var(--color-slate-200) 70%, transparent);
       }
+    }
+    .hover\:bg-stone-50:hover {
+      background-color: var(--color-stone-50);
     }
     .hover\:bg-white\/10:hover {
       background-color: color-mix(in srgb, #fff 10%, transparent);
