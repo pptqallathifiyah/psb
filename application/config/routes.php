@@ -55,6 +55,13 @@ $route['translate_uri_dashes']              = FALSE;
 
 $route['ai-chat/start']['POST'] = 'ai_chat/start';
 $route['ai-chat/send']['POST']  = 'ai_chat/send';
+$route['api/internal/accepted-students']['GET'] = 'Api/Integrasi/accepted_students';
+$route['admin/integrasi-api'] = 'admin/integrasi_api/index';
+$route['admin/integrasi-api/panduan'] = 'admin/integrasi_api/guide';
+$route['admin/integrasi-api/referensi/simpan'] = 'admin/integrasi_api/save_reference_connection';
+$route['admin/integrasi-api/referensi/sinkronkan'] = 'admin/integrasi_api/sync_references';
+$route['admin/integrasi-api/credential/generate']['POST'] = 'admin/integrasi_api/generate';
+$route['admin/integrasi-api/credential/revoke']['POST'] = 'admin/integrasi_api/revoke';
 
 $route['admin/ai-chat'] = 'admin/ai_chat/index';
 $route['admin/ai-chat/knowledge'] = 'admin/ai_chat/knowledge';

@@ -153,6 +153,8 @@ class Formulir extends MY_Controller
      */
     public function pdf($id = null)
     {
+        $this->load->helper('psb_pdf');
+
         // Ambil pendaftaran milik santri yang sedang login
         $pendaftaran = $this->get_pendaftaran($id);
 
@@ -239,9 +241,7 @@ class Formulir extends MY_Controller
             $pendaftaran->no_pendaftaran
         );
 
-        $pdf->stream('Formulir-' . $nomor . '.pdf', [
-            'Attachment' => false
-        ]);
+        psb_stream_pdf($pdf, 'Formulir-' . $nomor . '.pdf');
     }
 
     /**

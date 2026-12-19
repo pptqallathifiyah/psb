@@ -219,6 +219,7 @@ $sections = [
                     ['key' => 'periode-pendaftaran', 'url' => 'admin/setelan/periode', 'label' => 'Periode Pendaftaran'],
                     ['key' => 'konfigurasi-seleksi', 'url' => 'admin/seleksi/konfigurasi', 'label' => 'Pengaturan Tes Seleksi'],
                     ['key' => 'setelan-website', 'url' => 'admin/setelan/website', 'label' => 'Identitas Website'],
+                    ['key' => 'integrasi-api', 'url' => 'admin/integrasi-api', 'label' => 'Integrasi API'],
                 ],
             ],
             ['type' => 'link', 'key' => 'log-aktivitas', 'url' => 'admin/log-aktivitas', 'label' => 'Riwayat Aktivitas', 'icon' => 'icon-[ph--clock-counter-clockwise-bold]'],
@@ -445,7 +446,7 @@ $sections = [
 
 <!-- Main shell -->
 <div id="admin-main-shell"
-     class="min-h-screen transition-[padding] duration-300 motion-reduce:transition-none [html.no-anim_&]:transition-none lg:pl-[290px]">
+     class="flex min-h-screen flex-col transition-[padding] duration-300 motion-reduce:transition-none [html.no-anim_&]:transition-none lg:pl-[290px]">
 
     <!-- Topbar -->
     <header class="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/85 sm:px-6 xl:px-8">
@@ -609,4 +610,4 @@ $sections = [
     <!-- Konten utama -->
     <main
         id="main-content"
-        class="mx-auto min-h-[calc(100vh-72px)] w-full max-w-screen-2xl px-4 py-6 transition duration-300 motion-reduce:transition-none sm:px-6 sm:py-7 xl:px-8 [html[aria-busy=true]_&]:opacity-60">
+        class="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6 transition duration-300 motion-reduce:transition-none sm:px-6 sm:py-7 xl:px-8 [html[aria-busy=true]_&]:opacity-60">

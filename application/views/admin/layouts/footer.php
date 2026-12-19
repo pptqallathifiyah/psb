@@ -440,8 +440,8 @@
             confirmTitle: src.dataset.confirmTitle,
             confirmMessage: src.dataset.confirmText,
             confirmLabel: src.dataset.confirmButton,
-            confirmTone: 'amber',
-            confirmIcon: 'warning'
+            confirmTone: src.dataset.confirmTone || 'amber',
+            confirmIcon: src.dataset.confirmIcon || 'warning'
         });
     });
 

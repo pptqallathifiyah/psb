@@ -12,8 +12,10 @@ class Pendaftaran_model extends CI_Model
             'psb_teks',
         ]);
 
+        $this->opsi['agama'] = $this->load_reference_options('ref_agama');
         $this->opsi['pendidikan'] = $this->load_reference_options('ref_pendidikan');
         $this->opsi['pekerjaan'] = $this->load_reference_options('ref_pekerjaan');
+        $this->opsi['penghasilan'] = $this->load_income_reference_options();
     }
 
     private function load_reference_options($table)
@@ -27,6 +29,18 @@ class Pendaftaran_model extends CI_Model
             $options[(string) $row->name] = (string) $row->name;
         }
 
+        return $options;
+    }
+
+    private function load_income_reference_options()
+    {
+        if (!$this->db->table_exists('ref_rentang_penghasilan')) return [];
+        $options = [];
+        foreach ($this->db->where('is_active', 1)->where('numeric_value IS NOT NULL', NULL, FALSE)->order_by('sort_order', 'ASC')->get('ref_rentang_penghasilan')->result() as $row) {
+            $value = rtrim(rtrim(number_format((float) $row->numeric_value, 2, '.', ''), '0'), '.');
+            if ($value === '') $value = '0';
+            $options[$value] = (string) $row->name;
+        }
         return $options;
     }
 
@@ -89,16 +103,13 @@ class Pendaftaran_model extends CI_Model
     /** Daftar pilihan yang dipakai view dan validasi controller. */
     public $opsi = [
         'jenis_kelamin'   => ['L' => 'Laki-laki', 'P' => 'Perempuan'],
-        'agama'           => ['Islam' => 'Islam', 'Kristen' => 'Kristen', 'Katolik' => 'Katolik', 'Hindu' => 'Hindu', 'Buddha' => 'Buddha', 'Konghucu' => 'Konghucu', 'Lainnya' => 'Lainnya'],
+        'agama'           => [],
         'kewarganegaraan' => ['Indonesia' => 'Indonesia', 'Asing' => 'Warga Negara Asing'],
         'kebutuhan_khusus' => [
             'Tidak ada' => 'Tidak ada', 'Disabilitas fisik' => 'Disabilitas fisik', 'Disabilitas sensorik' => 'Disabilitas sensorik',
             'Disabilitas intelektual' => 'Disabilitas intelektual', 'Disabilitas mental' => 'Disabilitas mental', 'Lainnya' => 'Lainnya',
         ],
-        'penghasilan' => [
-            '0' => 'Rp0 / tidak berpenghasilan', '500000' => 'Rp500.000', '1000000' => 'Rp1.000.000', '1500000' => 'Rp1.500.000',
-            '2000000' => 'Rp2.000.000', '3000000' => 'Rp3.000.000', '5000000' => 'Rp5.000.000', '10000000' => 'Rp10.000.000',
-        ],
+        'penghasilan' => [],
         'status_sekolah'  => ['negeri' => 'Negeri', 'swasta' => 'Swasta', 'lainnya' => 'Lainnya'],
         'status_hidup'    => ['hidup' => 'Hidup', 'wafat' => 'Wafat', 'tidak_diketahui' => 'Tidak diketahui'],
         'status_wali'     => ['sama_ayah' => 'Sama dengan ayah kandung', 'sama_ibu' => 'Sama dengan ibu kandung', 'lainnya' => 'Lainnya'],

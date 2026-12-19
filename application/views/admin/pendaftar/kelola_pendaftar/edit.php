@@ -42,7 +42,11 @@ $f = function (array $src, $name, $label, $type = 'text', $options = [], $attr =
     echo '<label class="block ' . ($wide ? 'sm:col-span-2' : '') . '"><span class="' . $lbl . '">' . $esc($label) . ($required ? ' <span class="text-rose-500" aria-hidden="true">*</span>' : '') . '</span>';
     if ($type === 'select') {
         echo '<span class="relative block" data-select-wrap><select name="' . $name . '" ' . ($required ? 'required ' : '') . 'class="' . $inpSel . '"><option value="">Pilih</option>';
-        foreach ($options as $k => $t) echo '<option value="' . $esc($k) . '"' . ($cur === (string) $k ? ' selected' : '') . '>' . $esc($t) . '</option>';
+        foreach ($options as $k => $t) {
+            $selected = $cur === (string) $k;
+            if (!$selected && strpos($name, 'penghasilan_') === 0 && is_numeric($cur) && is_numeric($k)) $selected = (float) $cur === (float) $k;
+            echo '<option value="' . $esc($k) . '"' . ($selected ? ' selected' : '') . '>' . $esc($t) . '</option>';
+        }
         echo '</select>' . $caret . '</span>';
     } elseif ($type === 'textarea') {
         echo '<textarea rows="3" name="' . $name . '" ' . ($required ? 'required ' : '') . $attr . 'class="' . $inpAlamat . '">' . $esc($cur) . '</textarea>';

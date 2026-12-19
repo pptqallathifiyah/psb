@@ -137,6 +137,11 @@ class Kelola_pendaftar extends MY_Controller
         $options = $this->opsi();
         $values = $options[$field] ?? [];
         if (array_key_exists((string) $value, $values)) return true;
+        if ($field === 'penghasilan' && is_numeric($value)) {
+            foreach (array_keys($values) as $optionValue) {
+                if (is_numeric($optionValue) && (float) $optionValue === (float) $value) return true;
+            }
+        }
         $this->form_validation->set_message('pilihan_form_valid', '{field} tidak sesuai pilihan yang tersedia.');
         return false;
     }
@@ -834,6 +839,8 @@ class Kelola_pendaftar extends MY_Controller
 
     public function formulir_pdf($id = 0)
     {
+        $this->load->helper('psb_pdf');
+
         $autoload = FCPATH . 'vendor/autoload.php';
 
         if (!is_file($autoload)) {
@@ -898,8 +905,6 @@ class Kelola_pendaftar extends MY_Controller
             $item['no_pendaftaran'] ?? $id
         );
 
-        $pdf->stream('Formulir-' . $nomor . '.pdf', [
-            'Attachment' => false
-        ]);
+        psb_stream_pdf($pdf, 'Formulir-' . $nomor . '.pdf');
     }
 }
