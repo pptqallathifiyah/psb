@@ -2,6 +2,12 @@
 
 class Profil_model extends CI_Model
 {
+    public function __construct()
+    {
+        parent::__construct();
+        $this->load->helper('psb_notifikasi');
+    }
+
     /** Data akun TANPA password_hash. */
     public function get_user($uid)
     {
@@ -88,6 +94,20 @@ class Profil_model extends CI_Model
 
             }
 
+            $aksiAkun = [];
+            if (array_key_exists('email', $after)) $aksiAkun[] = 'alamat email akun diperbarui';
+            if (array_key_exists('no_hp', $after)) $aksiAkun[] = 'nomor WhatsApp akun diperbarui';
+            if ($aksiAkun) {
+                $akun = $this->get_user($uid);
+                if (!$akun || !psb_notif_keamanan_akun([
+                    'user_id' => $uid,
+                    'nama' => $akun->nama_lengkap,
+                    'aksi' => implode(' dan ', $aksiAkun),
+                ])) {
+                    throw new RuntimeException('Gagal membuat notifikasi perubahan kontak akun.');
+                }
+            }
+
             // 4. Catat aktivitas.
             $this->catat(
                 'profil.update',
@@ -130,20 +150,21 @@ class Profil_model extends CI_Model
         // Jangan pernah mencatat password / hash di audit log
         $this->catat('profil.password', $uid, 'Calon santri mengubah password.');
 
-        $this->db->insert('notifikasi', [
-            'user_id'    => $uid,
-            'judul'      => 'Password berhasil diubah',
-            'pesan'      => 'Password akunmu diubah pada ' . date('d-m-Y H:i') . '. Jika bukan kamu, segera hubungi panitia.',
-            'url_tujuan' => 'santri/profil#password',
-            'tipe'       => 'keamanan',
-        ]);
+        $user = $this->get_user($uid);
+        if (!$user || !psb_notif_keamanan_akun([
+            'user_id' => $uid,
+            'nama' => $user->nama_lengkap,
+            'aksi' => 'kata sandi akun diubah',
+        ])) {
+            $this->db->trans_rollback();
+            return false;
+        }
 
         if ($this->db->trans_status() === false) {
             $this->db->trans_rollback();
             return false;
         }
-        $this->db->trans_commit();
-        return true;
+        return $this->db->trans_commit();
     }
 
     /** Catatan audit (tabel audit_logs). */

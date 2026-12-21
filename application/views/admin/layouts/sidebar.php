@@ -223,6 +223,7 @@ $sections = [
                 ],
             ],
             ['type' => 'link', 'key' => 'log-aktivitas', 'url' => 'admin/log-aktivitas', 'label' => 'Riwayat Aktivitas', 'icon' => 'icon-[ph--clock-counter-clockwise-bold]'],
+            ['type' => 'link', 'key' => 'email-keluar', 'url' => 'admin/email-keluar', 'label' => 'Riwayat Email', 'icon' => 'icon-[ph--envelope-simple-open-bold]'],
         ],
     ],
 

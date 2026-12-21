@@ -103,6 +103,9 @@ $aksiPdf = 'border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-400/
     </div>
 
     <div class="flex flex-wrap items-center gap-3 self-start lg:self-auto">
+      <a href="<?= site_url('admin/formulir-offline'); ?>" target="_blank" rel="noopener" class="<?= $btnSecondary; ?>">
+        <span class="icon-[ph--printer-bold] size-4" aria-hidden="true"></span> Cetak formulir kosong
+      </a>
       <button type="button" onclick="document.getElementById('modal-ekspor').showModal()" class="<?= $btnPrimary; ?>">
         <span class="icon-[ph--file-xls-bold] size-4"></span> Ekspor Excel
       </button>

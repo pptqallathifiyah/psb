@@ -772,6 +772,7 @@ class Seleksi_tes_model extends CI_Model
                 p.status_pendaftaran,
                 p.hasil_administrasi,
                 cs.nama_lengkap,
+                cs.user_id,
                 cs.nisn,
                 js.nama_seleksi,
                 js.status AS status_jadwal,
@@ -910,6 +911,22 @@ class Seleksi_tes_model extends CI_Model
             return [
                 'status' => false,
                 'message' => 'Gagal menyimpan keputusan pengajuan.'
+            ];
+        }
+
+        $aksiReset = $keputusan === 'disetujui'
+            ? 'pengajuan reset akses tes disetujui oleh panitia'
+            : 'pengajuan reset akses tes ditolak oleh panitia';
+        if (!psb_notif_keamanan_akun([
+            'user_id' => (int) $pengajuan->user_id,
+            'nama' => $pengajuan->nama_lengkap,
+            'aksi' => $aksiReset,
+            'url_tujuan' => 'santri/dashboard',
+        ])) {
+            $this->db->trans_rollback();
+            return [
+                'status' => false,
+                'message' => 'Keputusan tidak disimpan karena notifikasi kepada santri gagal dibuat.'
             ];
         }
 

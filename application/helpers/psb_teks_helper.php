@@ -14,9 +14,8 @@ if (!function_exists('psb_isi_kirim')) {
         $tahun = mb_strtoupper(trim((string) $tahun_ajaran), 'UTF-8');
         $gel   = mb_strtoupper(trim((string) $gelombang), 'UTF-8');
 
-        return 'Terima kasih telah mendaftarkan diri pada "PENERIMAAN SANTRI BARU PONDOK PESANTREN TAHFIDZUL QUR\'AN AL LATHIFIYAH MARZUQI '
-            . 'TAHUN AJARAN ' . $tahun . ' - GELOMBANG ' . $gel . '". '
-            . 'Berkas pendaftaran Anda telah kami terima. '
+        return 'Terima kasih telah mendaftar pada PSB tahun ajaran ' . $tahun
+            . ', gelombang ' . $gel . '. Berkas pendaftaran Anda telah kami terima. '
             . 'Pengumuman hasil seleksi akan disampaikan melalui notifikasi pada akun website dan email yang didaftarkan, '
             . 'mohon dicek secara berkala.';
     }

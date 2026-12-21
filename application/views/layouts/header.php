@@ -33,6 +33,12 @@ $menuGrup = [
 ];
 $menuBeranda = $menu['beranda'];
 $menuKontak = $menu['kontak'];
+$userId = $this->session->userdata('user_id');
+$role = (string) $this->session->userdata('role');
+$sudahLogin = !empty($userId);
+$urlDashboard = in_array($role, ['admin', 'superadmin'], true)
+    ? site_url('admin/dashboard')
+    : site_url('santri/dashboard');
 
 $inisial = strtoupper(mb_substr($site['nama_pesantren'], 0, 1));
 $canonical = !empty($canonical_url) ? $canonical_url : current_url();
@@ -156,9 +162,9 @@ $jsonLd = json_encode([
         .nav-dropdown{position:relative;display:flex;align-items:stretch}
         .nav-dropdown-trigger{border:0;background:transparent;font-family:inherit}
         .nav-dropdown-caret{margin-left:.35rem;transform:rotate(90deg);transition:transform .18s}
-        .nav-dropdown-menu{position:absolute;top:calc(100% - 1px);left:0;z-index:60;display:none;min-width:14rem;padding:.5rem;border:1px solid #e7e5e4;border-radius:.85rem;background:#fff;box-shadow:0 14px 35px rgba(28,25,23,.14)}
+        .nav-dropdown-menu{position:absolute;top:calc(100% - 1px);left:0;z-index:60;display:none;min-width:14rem;padding:.5rem;border:1px solid #e7e5e4;border-radius:.35rem;background:#fff;box-shadow:0 10px 24px rgba(28,25,23,.12)}
         .nav-dropdown:hover>.nav-dropdown-menu,.nav-dropdown:focus-within>.nav-dropdown-menu{display:block}
-        .nav-dropdown-item{display:flex;align-items:center;min-height:2.6rem;padding:.55rem .75rem;border-radius:.6rem;color:#44403c;font-size:.875rem;font-weight:600;transition:background .15s,color .15s}
+        .nav-dropdown-item{display:flex;align-items:center;min-height:2.6rem;padding:.55rem .75rem;border-radius:.2rem;color:#44403c;font-size:.875rem;font-weight:600;transition:background .15s,color .15s}
         .nav-dropdown-item:hover,.nav-dropdown-item:focus-visible{background:#ecfdf5;color:#065f46;outline:none}
         .nav-dropdown-item.is-active{background:#ecfdf5;color:#065f46}
 
@@ -228,8 +234,8 @@ $jsonLd = json_encode([
                 </span>
             <?php endif; ?>
         </div>
-        <a href="<?= html_escape($url['login']); ?>" class="inline-flex shrink-0 items-center gap-1.5 font-semibold transition hover:text-amber-300">
-            <span class="icon-[ph--user-circle] text-sm"></span>Portal Santri
+        <a href="<?= html_escape($sudahLogin ? $urlDashboard : $url['login']); ?>" class="inline-flex shrink-0 items-center gap-1.5 font-semibold transition hover:text-amber-300">
+            <span class="icon-[ph--user-circle] text-sm"></span><?= $sudahLogin ? 'Dashboard' : 'Portal Santri'; ?>
         </a>
     </div>
 </div>
@@ -268,6 +274,11 @@ $jsonLd = json_encode([
         </nav>
 
         <div class="hidden items-center gap-2 lg:flex">
+            <?php if ($sudahLogin): ?>
+            <a href="<?= html_escape($urlDashboard); ?>" class="inline-flex items-center gap-2 rounded-md bg-emerald-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-900">
+                <span class="icon-[ph--squares-four]" aria-hidden="true"></span>Dashboard
+            </a>
+            <?php else: ?>
             <a
                 href="<?= html_escape($url['login']); ?>"
                 class="rounded-md border border-emerald-800 px-4 py-2 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50"
@@ -280,6 +291,7 @@ $jsonLd = json_encode([
             >
                 Daftar
             </a>
+            <?php endif; ?>
         </div>
 
         <button
@@ -322,7 +334,12 @@ $jsonLd = json_encode([
                 </a>
         </nav>
 
-        <div class="grid grid-cols-2 gap-3 border-t border-stone-100 p-4">
+        <div class="<?= $sudahLogin ? 'border-t border-stone-100 p-4' : 'grid grid-cols-2 gap-3 border-t border-stone-100 p-4'; ?>">
+            <?php if ($sudahLogin): ?>
+            <a href="<?= html_escape($urlDashboard); ?>" class="flex items-center justify-center gap-2 rounded-md bg-emerald-800 px-4 py-3 text-center text-sm font-semibold text-white">
+                <span class="icon-[ph--squares-four]" aria-hidden="true"></span>Buka Dashboard
+            </a>
+            <?php else: ?>
             <a
                 href="<?= html_escape($url['login']); ?>"
                 class="rounded-md border border-emerald-800 px-4 py-3 text-center text-sm font-semibold text-emerald-800"
@@ -335,6 +352,7 @@ $jsonLd = json_encode([
             >
                 Daftar
             </a>
+            <?php endif; ?>
         </div>
     </div>
 </header>

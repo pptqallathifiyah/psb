@@ -34,12 +34,13 @@ $navigasi = [
 <section class="pola relative overflow-hidden bg-emerald-800">
     <div class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <div class="max-w-xl">
-            <h2 class="font-serif text-2xl font-bold text-white sm:text-3xl">Siap mendaftarkan putra-putri Anda?</h2>
-            <p class="mt-2 text-sm leading-6 text-emerald-100">Buat akun, lengkapi data, dan pantau seluruh proses seleksi langsung dari portal pendaftaran.</p>
+            <?php $statusPeriodeDiketahui = isset($status_periode); $pendaftaranDibuka = !$statusPeriodeDiketahui || $status_periode === 'dibuka'; ?>
+            <h2 class="font-serif text-2xl font-bold text-white sm:text-3xl"><?= $pendaftaranDibuka ? 'Siap mendaftarkan putra-putri Anda?' : 'Butuh informasi penerimaan santri baru?'; ?></h2>
+            <p class="mt-2 text-sm leading-6 text-emerald-100"><?= $pendaftaranDibuka ? 'Buat akun, lengkapi data, dan pantau seluruh proses seleksi langsung dari portal pendaftaran.' : 'Lihat jadwal dan persyaratan terbaru sebelum memulai pendaftaran.'; ?></p>
         </div>
         <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <a href="<?= html_escape($url['daftar']); ?>" class="inline-flex items-center justify-center gap-2 rounded-md bg-amber-500 px-6 py-3 text-sm font-bold text-emerald-950 transition hover:bg-amber-400">
-                Buat Akun <span class="icon-[ph--arrow-right] text-base"></span>
+            <a href="<?= html_escape($pendaftaranDibuka ? $url['daftar'] : site_url('jadwal')); ?>" class="inline-flex items-center justify-center gap-2 rounded-md bg-amber-500 px-6 py-3 text-sm font-bold text-emerald-950 transition hover:bg-amber-400">
+                <?= $pendaftaranDibuka ? 'Buat Akun' : 'Lihat Jadwal'; ?> <span class="icon-[ph--arrow-right] text-base"></span>
             </a>
             <a href="<?= html_escape($url['login']); ?>" class="inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">Masuk</a>
         </div>

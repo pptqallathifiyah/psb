@@ -4,6 +4,12 @@ class Kelola_pendaftar_model extends CI_Model
 {
     private $last_update_error_message = 'Data tidak berhasil disimpan. Periksa isian lalu coba kembali.';
 
+    public function __construct()
+    {
+        parent::__construct();
+        $this->load->helper('psb_notifikasi');
+    }
+
     public function last_update_error_message()
     {
         return $this->last_update_error_message;
@@ -170,11 +176,22 @@ class Kelola_pendaftar_model extends CI_Model
         }
         $user_id = (int)$data['user_id'];
         if ($user_id > 0) {
+            $userBefore = $this->db->select('email, no_hp')->get_where('users', ['id' => $user_id])->row();
             $this->db->where('id', $user_id)->update('users', [
                 'nama_lengkap' => $data['nama_lengkap'], 'email' => $email, 'no_hp' => $data['no_wa'], 'updated_at' => date('Y-m-d H:i:s')
             ]);
             if ($this->db->trans_status() === false) {
                 return $this->abort_update_transaction('email atau kontak akun santri', $this->db->error(), $previousDbDebug);
+            }
+            $aksiKontak = [];
+            if ($userBefore && (string) $userBefore->email !== (string) $email) $aksiKontak[] = 'alamat email akun diperbarui oleh panitia';
+            if ($userBefore && (string) $userBefore->no_hp !== (string) $data['no_wa']) $aksiKontak[] = 'nomor WhatsApp akun diperbarui oleh panitia';
+            if ($aksiKontak && !psb_notif_keamanan_akun([
+                'user_id' => $user_id,
+                'nama' => $data['nama_lengkap'],
+                'aksi' => implode(' dan ', $aksiKontak),
+            ])) {
+                return $this->abort_update_transaction('notifikasi perubahan kontak akun', $this->db->error(), $previousDbDebug);
             }
         }
         $pid = (int)$data['pendaftaran_id'];
@@ -219,11 +236,27 @@ class Kelola_pendaftar_model extends CI_Model
 
     public function reset_password($user_id, $password)
     {
-        return $this->db->where('id', (int)$user_id)->update('users', [
+        $user_id = (int) $user_id;
+        $user = $this->db->select('nama_lengkap')->get_where('users', ['id' => $user_id])->row();
+        if (!$user || $user_id < 1) return false;
+
+        $this->db->trans_begin();
+        $this->db->where('id', $user_id)->update('users', [
             'password_hash' => password_hash($password, PASSWORD_DEFAULT),
             'password_changed_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s')
         ]);
+
+        if ($this->db->trans_status() === false || !psb_notif_keamanan_akun([
+            'user_id' => $user_id,
+            'nama' => $user->nama_lengkap,
+            'aksi' => 'kata sandi akun direset oleh panitia PSB',
+        ])) {
+            $this->db->trans_rollback();
+            return false;
+        }
+
+        return $this->db->trans_commit();
     }
 
     public function export_rows($f)

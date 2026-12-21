@@ -115,6 +115,7 @@ $route['logout'] = 'auth/logout';
 $route['admin/data-pendaftar'] = 'admin/data_pendaftar/index';
 
 $route['admin/kelola-pendaftar'] = 'admin/kelola_pendaftar/index';
+$route['admin/formulir-offline'] = 'admin/formulir_offline/index';
 $route['admin/kelola-pendaftar/detail/(:num)'] = 'admin/kelola_pendaftar/detail/$1';
 $route['admin/kelola-pendaftar/edit/(:num)'] = 'admin/kelola_pendaftar/edit/$1';
 $route['admin/kelola-pendaftar/reset-password/(:num)'] = 'admin/kelola_pendaftar/reset_password/$1';
@@ -149,6 +150,9 @@ $route['admin/setelan/periode/tambah']      = 'admin/Setelan_periode/tambah';
 $route['admin/setelan/periode/edit/(:num)'] = 'admin/Setelan_periode/edit/$1';
 
 $route['admin/log-aktivitas'] = 'admin/log_aktivitas/index';
+$route['admin/email-keluar'] = 'admin/email_keluar/index';
+$route['admin/email-keluar/detail/(:num)'] = 'admin/email_keluar/detail/$1';
+$route['admin/email-keluar/kirim-ulang/(:num)'] = 'admin/email_keluar/kirim_ulang/$1';
 $route['admin/log-aktivitas/detail/(:num)'] = 'admin/log_aktivitas/detail/$1';
 $route['admin/log-aktivitas/hapus-rentang'] = 'admin/log_aktivitas/hapus_rentang';
 $route['admin/pengumuman/lampiran/(:num)'] = 'pengumuman_file/admin/$1';

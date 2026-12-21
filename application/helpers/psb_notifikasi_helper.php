@@ -166,18 +166,10 @@ if (!function_exists('psb_notif_susun')) {
         array $lanjutan = [],
         $catatan = ''
     ) {
-        $nama    = trim((string) $nama);
         $catatan = trim((string) $catatan);
-
-        $html = psb_notif_paragraf(
-            'Assalamu’alaikum warahmatullahi wabarakatuh.'
-        );
-
-        if ($nama !== '') {
-            $html .= psb_notif_paragraf('Yth. **' . $nama . '**,');
-        }
-
-        $html .= psb_notif_buat_pesan($intro, $informasi);
+        // Identitas penerima dan sapaan ada di template email; isi hanya
+        // memuat detail peristiwa agar tidak terulang di inbox.
+        $html = psb_notif_buat_pesan($intro, $informasi);
 
         if ($catatan !== '') {
             $html .= '<p><strong>Catatan Panitia:</strong><br>' .
@@ -186,12 +178,6 @@ if (!function_exists('psb_notif_susun')) {
         }
 
         $html .= psb_notif_buat_pesan($lanjutan);
-
-        $html .= psb_notif_paragraf('Demikian pemberitahuan ini disampaikan. Terima kasih atas perhatian dan kerja sama Anda.');
-
-        $html .= psb_notif_paragraf(
-            "Wassalamu’alaikum warahmatullahi wabarakatuh.\n**Panitia PSB PPTQ Al Lathifiyah Marzuqi,**"
-        );
 
         return $html;
     }
@@ -275,7 +261,7 @@ if (!function_exists('psb_kirim_notifikasi')) {
                 'PSB Email: alamat email pendaftar tidak ditemukan atau tidak valid. User ID: ' . $user_id
             );
 
-            return true;
+            return false;
         }
 
         $berhasilAntrean = $CI->db->insert('notifikasi_email', [
@@ -298,6 +284,36 @@ if (!function_exists('psb_kirim_notifikasi')) {
         }
 
         return true;
+    }
+}
+
+if (!function_exists('psb_notif_keamanan_akun')) {
+    /** Notifikasi keamanan untuk perubahan kontak atau kredensial akun. */
+    function psb_notif_keamanan_akun(array $data)
+    {
+        $aksi = trim((string) ($data['aksi'] ?? 'perubahan keamanan akun'));
+        $nama = trim((string) ($data['nama'] ?? ''));
+        $pesan = psb_notif_susun(
+            $nama,
+            [
+                'Kami mencatat **' . $aksi . '** pada akun PSB Anda.',
+                'Jika Anda tidak melakukan perubahan ini, segera hubungi panitia PSB.',
+            ],
+            [
+                'Waktu' => date('d-m-Y H:i'),
+            ],
+            [
+                'Demi keamanan, jangan membagikan kata sandi atau kode akses kepada siapa pun.',
+            ]
+        );
+
+        return psb_kirim_notifikasi(
+            $data['user_id'] ?? 0,
+            'PSB Al Lathifiyah - Pemberitahuan Keamanan Akun',
+            $pesan,
+            'keamanan',
+            ($data['url_tujuan'] ?? null) ?: 'santri/profil#password'
+        );
     }
 }
 
