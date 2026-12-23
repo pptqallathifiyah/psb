@@ -284,7 +284,7 @@ table.cols > tbody > tr > td:last-child { padding-right: 0; padding-left: 7px; }
                 <div class="org-name">AL LATHIFIYAH MARZUQI SYAKUR</div>
                 <div class="org-address"><?= $esc($alamatYayasan); ?></div>
                 <div class="org-contact">
-                    <span>HP. <?= $esc($teleponYayasan); ?></span>
+                    <span>HP./WA <?= $esc($teleponYayasan); ?></span>
                     <span>e-mail: <?= $esc($emailYayasan); ?></span>
                 </div>
             </td>

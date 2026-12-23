@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#ffffff">
-    <title><?= html_escape($title ?? 'Dashboard'); ?> | PSB Al Lathifiyah Marzuqi</title>
+    <title><?= html_escape($title ?? 'Dashboard'); ?> - PSB Al Lathifiyah Marzuqi</title>
     <?php
     $favicon = !empty($settings['favicon'])
         ? $settings['favicon']
