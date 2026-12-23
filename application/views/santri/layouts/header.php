@@ -14,7 +14,7 @@
 
     <link rel="icon" href="<?= base_url($favicon); ?>" type="image/png">
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/output.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.min.css') ?>">
     <script src="https://code.iconify.design/3/3.1.1/iconify.min.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

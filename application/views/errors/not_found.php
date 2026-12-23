@@ -29,7 +29,7 @@ $homeIcon   = $isAdmin ? 'icon-[ph--squares-four-bold]' : 'icon-[ph--house-bold]
     <?php if ($favicon): ?><link rel="icon" href="<?= html_escape($favicon); ?>"><?php endif; ?>
 
     <!-- Sesuaikan dengan file CSS Tailwind hasil build yang dipakai layout dashboard -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/output.css'); ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.min.css'); ?>">
 
     <script>
     // Terapkan tema sebelum render. Sesuaikan key 'theme' dengan yang dipakai dashboard.

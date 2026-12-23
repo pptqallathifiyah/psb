@@ -2,7 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /**
- * Halaman pemeliharaan (503) - berdiri sendiri, 100% Tailwind (assets/css/output.css).
+ * Halaman pemeliharaan (503) - berdiri sendiri, 100% Tailwind (assets/css/app.min.css).
  * Dipanggil oleh Maintenance_hook:
  *   $CI->load->view('maintenance_page', ['info' => $info, ...]);
  *
@@ -17,7 +17,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  * Tata letak: desktop (lg ke atas) dikunci pas 1 layar tanpa scroll; mobile mengalir normal.
  *
  * PENTING: Tailwind hanya meng-generate class yang tertulis UTUH di file ini (termasuk di dalam JS/SVG).
- * Setelah mengganti file ini, build ulang Tailwind agar output.css ikut diperbarui.
+ * Setelah mengganti file ini, build ulang Tailwind agar app.min.css ikut diperbarui.
  */
 
 $st = $info['setelan'] ?? [];
@@ -95,7 +95,7 @@ $fx = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offse
     <meta name="theme-color" content="#ffffff">
     <title>Pemeliharaan Sistem | <?= html_escape($namaWebsite); ?></title>
     <?php if ($favicon): ?><link rel="icon" href="<?= html_escape($favicon); ?>"><?php endif; ?>
-    <link rel="stylesheet" href="<?= base_url('assets/css/output.css'); ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.min.css'); ?>">
     <style>
         @keyframes slide   { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
         @keyframes rise    { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }

@@ -56,7 +56,7 @@ $input_cls = 'h-12 w-full rounded-xl border-0 bg-slate-100 pl-11 text-base font-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/output.css'); ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.min.css'); ?>">
     <style>
         body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
         /* Pola bintang bersudut delapan, khas ornamen pesantren */
